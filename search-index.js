@@ -10,6 +10,11 @@ window.portfolioIndex = [
     "News"
   ],
   [
+    "news.html#iccies",
+    "UGAF accepted at ICCIES 2027",
+    "Dec 2026 UGAF accepted at ICCIES 2027 Our paper asks whether simple uncertainty signals help a small gate combine news text and images. In our tests, they gave no measurable gain. Open the poster (PDF). News"
+  ],
+  [
     "news.html#paclic",
     "DART-VTC at PACLIC 40",
     "Dec 10, 2026 DART-VTC at PACLIC 40 The opening NLP session at National Taiwan University included our work on how Vietnamese news classifiers adapt to new events and vocabulary. News"
