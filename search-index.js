@@ -17,36 +17,6 @@ window.portfolioIndex = [
     "News"
   ],
   [
-    "news.html#paclic",
-    "DART-VTC at PACLIC 40",
-    "Dec 10, 2026 DART-VTC at PACLIC 40 The opening NLP session at National Taiwan University included our work on how Vietnamese news classifiers adapt to new events and vocabulary. News"
-  ],
-  [
-    "news.html#data-for-life",
-    "CareBridge advances in Data for Life",
-    "Nov 2026 CareBridge advances in Data for Life Our team earned a place among the 60 selected teams in the 2026 competition. News"
-  ],
-  [
-    "news.html#aicon",
-    "ViSAQA accepted at EAI AICON",
-    "Oct 2026 ViSAQA accepted at EAI AICON Our team’s student affairs benchmark tests whether Vietnamese question answering systems can recognize questions that university documents cannot answer. News"
-  ],
-  [
-    "news.html#graduation",
-    "Graduation day",
-    "Oct 17, 2026 Graduation day I received my diploma on stage at Ton Duc Thang University in Ho Chi Minh City, a month after completing my degree. News"
-  ],
-  [
-    "news.html#release",
-    "BN-VN3S shared on Hugging Face",
-    "Jun 2026 BN-VN3S shared on Hugging Face We released the benchmark resources so researchers can compare Vietnamese news classifiers using the same topic labels and data splits. News"
-  ],
-  [
-    "news.html#ieee",
-    "IEEE Access received our manuscript",
-    "May 5, 2026 IEEE Access received our manuscript We submitted our paper on Vietnamese news classification , documenting how we collected, labeled and evaluated the dataset. News"
-  ],
-  [
     "publications.html",
     "Publications",
     "Publications"
@@ -157,6 +127,9 @@ window.portfolioIndex = [
     "Profiles Google Scholar Bao Nhan Chau ORCID 0009-0009-5027-314X GitHub chaubaonhan Hugging Face BaoNhan LinkedIn Bao Nhan Chau Contact"
   ]
 ]
+{% for item in site.data.news %}
+window.portfolioIndex.push([{{ item.id | prepend: 'news.html#' | jsonify }}, {{ item.title | jsonify }}, {{ item.text | markdownify | strip_html | normalize_whitespace | prepend: ' ' | prepend: item.title | append: ' News' | jsonify }}])
+{%- endfor %}
 {% for post in site.posts %}
 window.portfolioIndex.push([{{ post.url | remove_first: '/' | jsonify }}, {{ post.title | jsonify }}, {{ post.content | strip_html | normalize_whitespace | append: ' Blog' | jsonify }}])
 {%- endfor %}

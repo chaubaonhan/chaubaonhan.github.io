@@ -1,0 +1,47 @@
+# Tin tức của trang. Sửa ở đây thì trang News và trang chủ cùng đổi.
+# Tin mới nhất đặt trên cùng. Trang chủ lấy 5 tin đầu,
+# trang News tự chia 5 tin một trang.
+#
+# Thêm tin: chép một khối bên dưới, dán lên đầu rồi sửa.
+#   id:    tên ngắn không dấu, không trùng tin khác
+#   date:  "2026-12-10", hoặc "2026-12" nếu không cần ngày
+#   title: tiêu đề ở trang News
+#   short: câu ngắn ở trang chủ (bỏ dòng này thì trang chủ hiện title)
+#   text:  nội dung ở trang News
+# Link viết [chữ](địa chỉ), chữ đậm viết **chữ**.
+
+- id: paclic
+  date: "2026-12-10"
+  title: "DART-VTC at PACLIC 40"
+  short: "[DART-VTC](news.html#paclic) featured in the natural language processing session at **PACLIC 40** in Taipei."
+  text: "The [opening NLP session](https://paclic2026.github.io/program.html?q=DART-VTC) at National Taiwan University included our work on how Vietnamese news classifiers adapt to new events and vocabulary."
+
+- id: data-for-life
+  date: "2026-11"
+  title: "CareBridge advances in Data for Life"
+  short: "[CareBridge](news.html#data-for-life) reached the **Top 60** in the Data for Life competition."
+  text: "Our team earned a place among the [60 selected teams](awards.html#carebridge) in the 2026 competition."
+
+- id: aicon
+  date: "2026-10"
+  title: "ViSAQA accepted at EAI AICON"
+  short: "Our paper [ViSAQA](news.html#aicon) was accepted at **EAI AICON 2026**."
+  text: "Our team’s [student affairs benchmark](projects.html#visaqa) tests whether Vietnamese question answering systems can recognize questions that university documents cannot answer."
+
+- id: graduation
+  date: "2026-10-17"
+  title: "Graduation day"
+  short: "I [received my diploma](news.html#graduation) at **Ton Duc Thang University**."
+  text: "I received my diploma on stage at [Ton Duc Thang University](https://tdtu.edu.vn/en) in Ho Chi Minh City, a month after completing my degree."
+
+- id: release
+  date: "2026-06"
+  title: "BN-VN3S shared on Hugging Face"
+  short: "We released the [BN-VN3S](news.html#release) benchmark on **Hugging Face**."
+  text: "We released [the benchmark resources](https://huggingface.co/datasets/BaoNhan/Vietnam_News_3_Sources) so researchers can compare Vietnamese news classifiers using the same topic labels and data splits."
+
+- id: ieee
+  date: "2026-05-05"
+  title: "IEEE Access received our manuscript"
+  short: "We submitted our [Vietnamese news classification paper](news.html#ieee) to **IEEE Access**."
+  text: "We submitted our [paper on Vietnamese news classification](publications.html#ieee-access), documenting how we collected, labeled and evaluated the dataset."

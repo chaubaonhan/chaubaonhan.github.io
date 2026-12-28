@@ -1,3 +1,5 @@
+---
+---
 <!doctype html>
 <html lang="en">
 <head>
@@ -8,7 +10,7 @@
   <meta name="theme-color" content="#7550ac">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=cbn">
   <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=blog">
+  <link rel="stylesheet" href="style.css?v=pages">
   <script>try { if(localStorage.getItem("theme")==="dark") document.documentElement.dataset.theme="dark" } catch {}</script>
   <script defer src="search-index.js"></script>
   <script defer src="main.js"></script>
@@ -49,38 +51,43 @@
   </header>
   <main id="content" class="inner">
     <h1>News &amp; Updates</h1>
-    <div class="stories">
-      <article id="paclic">
-        <time datetime="2026-12-10">Dec 10, 2026</time>
-        <div><h2>DART-VTC at PACLIC 40</h2>
-        <p>The <a href="https://paclic2026.github.io/program.html?q=DART-VTC">opening NLP session</a> at National Taiwan University included our work on how Vietnamese news classifiers adapt to new events and vocabulary.</p></div>
+    <div class="stories" data-per-page="5">
+      {%- for item in site.data.news %}
+      {%- assign day = item.date | append: '' %}
+      <article id="{{ item.id }}">
+        <time datetime="{{ day }}">{% if day.size > 7 %}{{ day | date: '%b %-d, %Y' }}{% else %}{{ day | append: '-01' | date: '%b %Y' }}{% endif %}</time>
+        <div><h2>{{ item.title | escape }}</h2>
+        {{ item.text | markdownify | strip }}</div>
       </article>
-      <article id="data-for-life">
-        <time datetime="2026-11">Nov 2026</time>
-        <div><h2>CareBridge advances in Data for Life</h2>
-        <p>Our team earned a place among the <a href="awards.html#carebridge">60 selected teams</a> in the 2026 competition.</p></div>
-      </article>
-      <article id="aicon">
-        <time datetime="2026-10">Oct 2026</time>
-        <div><h2>ViSAQA accepted at EAI AICON</h2>
-        <p>Our team’s <a href="projects.html#visaqa">student affairs benchmark</a> tests whether Vietnamese question answering systems can recognize questions that university documents cannot answer.</p></div>
-      </article>
-      <article id="graduation">
-        <time datetime="2026-10-17">Oct 17, 2026</time>
-        <div><h2>Graduation day</h2>
-        <p>I received my diploma on stage at <a href="https://tdtu.edu.vn/en">Ton Duc Thang University</a> in Ho Chi Minh City, a month after completing my degree.</p></div>
-      </article>
-      <article id="release">
-        <time datetime="2026-06">Jun 2026</time>
-        <div><h2>BN-VN3S shared on Hugging Face</h2>
-        <p>We released <a href="https://huggingface.co/datasets/BaoNhan/Vietnam_News_3_Sources">the benchmark resources</a> so researchers can compare Vietnamese news classifiers using the same topic labels and data splits.</p></div>
-      </article>
-      <article id="ieee">
-        <time datetime="2026-05-05">May 5, 2026</time>
-        <div><h2>IEEE Access received our manuscript</h2>
-        <p>We submitted our <a href="publications.html#ieee-access">paper on Vietnamese news classification</a>, documenting how we collected, labeled and evaluated the dataset.</p></div>
-      </article>
+      {%- endfor %}
     </div>
+    <div class="pages" role="navigation" aria-label="News pages" hidden></div>
+    <script>
+      // Split the list into pages; a link to one item opens the page that holds it.
+      (() => {
+        const list = document.querySelector('.stories'), pager = document.querySelector('.pages')
+        const items = [...list.children], size = Number(list.dataset.perPage)
+        const count = Math.ceil(items.length / size)
+        const show = () => {
+          const linked = items.findIndex(item => '#' + item.id === location.hash)
+          const asked = Math.trunc(Number(new URLSearchParams(location.search).get('page'))) || 1
+          const page = linked >= 0 ? Math.floor(linked / size) + 1 : Math.min(Math.max(asked, 1), count)
+          items.forEach((item, i) => { item.hidden = Math.floor(i / size) + 1 !== page })
+          pager.hidden = count < 2
+          pager.replaceChildren(...Array.from({ length: count }, (_, i) => {
+            const link = document.createElement('a')
+            link.href = i ? 'news.html?page=' + (i + 1) : 'news.html'
+            link.textContent = i + 1
+            link.setAttribute('aria-label', 'Page ' + (i + 1))
+            if (i + 1 === page) link.setAttribute('aria-current', 'page')
+            return link
+          }))
+          return linked
+        }
+        show()
+        addEventListener('hashchange', () => { const i = show(); if (i >= 0) items[i].scrollIntoView() })
+      })()
+    </script>
   </main>
   <footer>© 2026 Bao Nhan Chau</footer>
 

@@ -1,5 +1,9 @@
 # chaubaonhan.github.io
 
+## Sửa tin tức
+
+**[Mở file tin tức](https://github.com/chaubaonhan/chaubaonhan.github.io/edit/main/_data/news.yml)**, sửa rồi bấm **Commit changes**. Trang News và 5 tin ở trang chủ cùng đổi sau vài phút. Cách thêm tin ghi ở đầu file.
+
 ## Viết bài blog
 
 **[Viết bài mới](https://github.com/chaubaonhan/chaubaonhan.github.io/new/main?filename=_posts%2F2026-12-29-ten-bai-viet.md&value=---%0Atitle%3A%20%22T%C3%AAn%20b%C3%A0i%20vi%E1%BA%BFt%22%0Alang%3A%20vi%0A---%0A%0AVi%E1%BA%BFt%20n%E1%BB%99i%20dung%20%E1%BB%9F%20%C4%91%C3%A2y.%0A)**

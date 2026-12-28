@@ -1,3 +1,5 @@
+---
+---
 <!doctype html>
 <html lang="en">
 <head>
@@ -8,7 +10,7 @@
   <meta name="theme-color" content="#7550ac">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=cbn">
   <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=blog">
+  <link rel="stylesheet" href="style.css?v=pages">
   <script>try { if(localStorage.getItem("theme")==="dark") document.documentElement.dataset.theme="dark" } catch {}</script>
   <script defer src="search-index.js"></script>
   <script defer src="main.js"></script>
@@ -69,9 +71,10 @@
     <section id="news" aria-labelledby="updates">
       <div class="section-heading"><h2 id="updates"><svg class="icon news" aria-hidden="true"><use href="#i-news"/></svg>News &amp; Updates</h2><a href="news.html">All news</a></div>
       <ul class="timeline">
-        <li><time datetime="2026-12">Dec 2026</time><span><a href="news.html#paclic">DART-VTC</a> featured in the natural language processing session at <strong>PACLIC 40</strong> in Taipei.</span></li>
-        <li><time datetime="2026-11">Nov 2026</time><span><a href="news.html#data-for-life">CareBridge</a> reached the <strong>Top 60</strong> in the Data for Life competition.</span></li>
-        <li><time datetime="2026-10">Oct 2026</time><span>Our paper <a href="news.html#aicon">ViSAQA</a> was accepted at <strong>EAI AICON 2026</strong>.</span></li>
+        {%- for item in site.data.news limit: 5 %}
+        {%- assign month = item.date | append: '' | slice: 0, 7 %}
+        <li><time datetime="{{ month }}">{{ month | append: '-01' | date: '%b %Y' }}</time><span>{% if item.short %}{{ item.short | markdownify | remove: '<p>' | remove: '</p>' | strip }}{% else %}<a href="news.html#{{ item.id }}">{{ item.title | escape }}</a>{% endif %}</span></li>
+        {%- endfor %}
       </ul>
     </section>
   </main>
