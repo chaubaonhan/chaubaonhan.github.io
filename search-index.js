@@ -1,3 +1,5 @@
+---
+---
 window.portfolioIndex = [
   [
     "index.html",
@@ -5,14 +7,14 @@ window.portfolioIndex = [
     "Home Châu Bảo Nhân Bao Nhan Chau AI Engineer & NLP Researcher Welcome! I’m Andy, based in Ho Chi Minh City, Vietnam. My research focuses on Vietnamese natural language processing (NLP), especially text classification . When a model classifies a news story, does it recognize the topic or just the names that were in the headlines that year? I study how classifiers adapt as events and vocabulary change. I want to study how Transformers and large language models (LLMs) learn from new Vietnamese texts. My goal is to build systems that can recognize when the evidence is incomplete and explain what’s missing."
   ],
   [
+    "blog/",
+    "Blog",
+    "Blog posts writing bài viết"
+  ],
+  [
     "news.html",
     "News & Updates",
     "News"
-  ],
-  [
-    "news.html#iccies",
-    "UGAF accepted at ICCIES 2027",
-    "Dec 2026 UGAF accepted at ICCIES 2027 Our paper asks whether simple uncertainty signals help a small gate combine news text and images. In our tests, they gave no measurable gain. Open the poster (PDF). News"
   ],
   [
     "news.html#paclic",
@@ -155,3 +157,6 @@ window.portfolioIndex = [
     "Profiles Google Scholar Bao Nhan Chau ORCID 0009-0009-5027-314X GitHub chaubaonhan Hugging Face BaoNhan LinkedIn Bao Nhan Chau Contact"
   ]
 ]
+{% for post in site.posts %}
+window.portfolioIndex.push([{{ post.url | remove_first: '/' | jsonify }}, {{ post.title | jsonify }}, {{ post.content | strip_html | normalize_whitespace | append: ' Blog' | jsonify }}])
+{%- endfor %}

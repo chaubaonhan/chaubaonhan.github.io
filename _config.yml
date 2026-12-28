@@ -1,0 +1,13 @@
+title: Bao Nhan Chau
+url: https://chaubaonhan.github.io
+timezone: Asia/Ho_Chi_Minh
+permalink: /blog/:title/
+# Publish a post as soon as it is saved, whatever the server's clock says
+future: true
+kramdown:
+  input: GFM
+  hard_wrap: true
+defaults:
+  - scope: {path: "", type: posts}
+    values: {layout: post}
+exclude: [README.md]

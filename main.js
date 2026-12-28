@@ -1,3 +1,4 @@
+const site = new URL('.', document.currentScript.src)
 const $ = selector => document.querySelector(selector)
 const nav = $('nav')
 const menu = $('#menu')
@@ -59,7 +60,7 @@ function showResults() {
   const words = query.split(/\s+/)
   const matches = query
     ? items.filter(item => words.every(word => item.body.includes(word)))
-    : items.filter(item => !item.url.includes('#'))
+    : items.filter(item => !item.url.includes('#') && !/^blog\/./.test(item.url))
   const score = item => {
     if (item.title === query) return 4
     if (item.title.startsWith(query)) return 3
@@ -71,7 +72,7 @@ function showResults() {
   results.replaceChildren()
   for (const item of matches) {
     const link = document.createElement('a')
-    link.href = item.url
+    link.href = new URL(item.url, site)
     link.textContent = item.label
     link.onclick = () => dialog.close()
     results.append(link)
